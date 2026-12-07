@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BiblioReserva - Portal universitario de reserva rápida de cubículos de estudio en biblioteca.">
+  <title>BiblioReserva | Reserva de Cubículos de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#cubiculos" class="brand" aria-label="BiblioReserva - Inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="brand-title">BiblioReserva</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#cubiculos" class="nav-link">Cubículos</a></li>
+          <li><a href="#nueva-reserva" class="nav-link">Nueva Reserva</a></li>
+          <li><a href="#ayuda" class="nav-link">Ayuda</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="container">
+      <!-- Encabezado principal y barra de búsqueda / filtros -->
+      <section class="search-section" aria-labelledby="titulo-principal">
+        <div class="section-intro">
+          <h1 id="titulo-principal" class="page-title">Encuentra y reserva tu cubículo</h1>
+          <p class="page-subtitle">Consulta la disponibilidad en tiempo real y asegura tu espacio de estudio entre clases.</p>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Filtrar cubículos de estudio">
+          <div class="filter-group filter-search">
+            <label for="buscador-cubiculos" class="form-label">Buscar por nombre, piso o equipamiento</label>
+            <input
+              type="search"
+              id="buscador-cubiculos"
+              class="form-control"
+              placeholder="Ej. A-101, pizarra, Piso 2..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="filter-group filter-capacity">
+            <label for="filtro-capacidad" class="form-label">Capacidad</label>
+            <select id="filtro-capacidad" class="form-control">
+              <option value="Todos">Todos</option>
+              <option value="Individual">Individual</option>
+              <option value="Grupal 4 personas">Grupal 4 personas</option>
+              <option value="Grupal 6 personas">Grupal 6 personas</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="button" id="btn-limpiar-filtro" class="btn btn-secondary">
+              Limpiar filtro
+            </button>
+          </div>
+        </div>
+
+        <p id="estado-resultados" class="results-status" aria-live="polite">
+          Mostrando 4 de 4 cubículos
+        </p>
+      </section>
+
+      <!-- Layout principal: Catálogo de cubículos + Formulario de reserva -->
+      <div class="workspace-grid">
+        <!-- Sección de tarjetas de cubículos -->
+        <section id="cubiculos" class="cubicles-section" aria-labelledby="titulo-cubiculos">
+          <div class="section-header-row">
+            <h2 id="titulo-cubiculos" class="section-title">Cubículos disponibles y ocupados</h2>
+          </div>
+
+          <div id="grid-cubiculos" class="cubicles-grid">
+            <!-- Tarjeta 1: A-101 -->
+            <article class="cubicle-card" data-id="A-101" data-capacidad="Individual" data-estado="disponible">
+              <div class="card-top">
+                <div>
+                  <h3 class="cubicle-name">Cubículo A-101</h3>
+                  <p class="cubicle-floor">Piso 1 · Ala Norte</p>
+                </div>
+                <span class="status-badge status-available" aria-label="Estado: Disponible">
+                  <span aria-hidden="true">🟢</span> Disponible
+                </span>
+              </div>
+
+              <dl class="cubicle-details">
+                <div class="detail-item">
+                  <dt>Capacidad:</dt>
+                  <dd>Individual</dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Equipamiento:</dt>
+                  <dd>Toma corriente doble, lámpara LED de lectura, Wi-Fi de alta velocidad</dd>
+                </div>
+              </dl>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-select-cubicle"
+                  data-cubicle-id="A-101"
+                  aria-pressed="false"
+                >
+                  Seleccionar cubículo
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 2: A-102 -->
+            <article class="cubicle-card is-occupied" data-id="A-102" data-capacidad="Grupal 4 personas" data-estado="ocupado">
+              <div class="card-top">
+                <div>
+                  <h3 class="cubicle-name">Cubículo A-102</h3>
+                  <p class="cubicle-floor">Piso 1 · Ala Sur</p>
+                </div>
+                <span class="status-badge status-occupied" aria-label="Estado: Ocupado">
+                  <span aria-hidden="true">🔴</span> Ocupado
+                </span>
+              </div>
+
+              <dl class="cubicle-details">
+                <div class="detail-item">
+                  <dt>Capacidad:</dt>
+                  <dd>Grupal 4 personas</dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Equipamiento:</dt>
+                  <dd>Pizarra acrílica, toma corriente múltiple, pantalla de apoyo</dd>
+                </div>
+              </dl>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-select-cubicle"
+                  data-cubicle-id="A-102"
+                  disabled
+                  aria-disabled="true"
+                >
+                  Seleccionar cubículo
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 3: B-204 -->
+            <article class="cubicle-card" data-id="B-204" data-capacidad="Grupal 4 personas" data-estado="disponible">
+              <div class="card-top">
+                <div>
+                  <h3 class="cubicle-name">Cubículo B-204</h3>
+                  <p class="cubicle-floor">Piso 2 · Zona Silenciosa</p>
+                </div>
+                <span class="status-badge status-available" aria-label="Estado: Disponible">
+                  <span aria-hidden="true">🟢</span> Disponible
+                </span>
+              </div>
+
+              <dl class="cubicle-details">
+                <div class="detail-item">
+                  <dt>Capacidad:</dt>
+                  <dd>Grupal 4 personas</dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Equipamiento:</dt>
+                  <dd>Pizarra acrílica, 4 tomas de corriente, mesa amplia de trabajo</dd>
+                </div>
+              </dl>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-select-cubicle"
+                  data-cubicle-id="B-204"
+                  aria-pressed="false"
+                >
+                  Seleccionar cubículo
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 4: C-301 -->
+            <article class="cubicle-card" data-id="C-301" data-capacidad="Grupal 6 personas" data-estado="disponible">
+              <div class="card-top">
+                <div>
+                  <h3 class="cubicle-name">Cubículo C-301</h3>
+                  <p class="cubicle-floor">Piso 3 · Sala Colaborativa</p>
+                </div>
+                <span class="status-badge status-available" aria-label="Estado: Disponible">
+                  <span aria-hidden="true">🟢</span> Disponible
+                </span>
+              </div>
+
+              <dl class="cubicle-details">
+                <div class="detail-item">
+                  <dt>Capacidad:</dt>
+                  <dd>Grupal 6 personas</dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Equipamiento:</dt>
+                  <dd>Pizarra grande, toma corriente múltiple, proyector HDMI</dd>
+                </div>
+              </dl>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block btn-select-cubicle"
+                  data-cubicle-id="C-301"
+                  aria-pressed="false"
+                >
+                  Seleccionar cubículo
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Estado vacío cuando ningún cubículo coincide con el filtro -->
+          <div id="mensaje-sin-resultados" class="empty-state" hidden>
+            <p class="empty-state-title">No se encontraron cubículos con los criterios ingresados.</p>
+            <p class="empty-state-text">Prueba con otro término de búsqueda o restablece el filtro de capacidad.</p>
+            <button type="button" id="btn-reset-vacio" class="btn btn-secondary">
+              Mostrar todos los cubículos
+            </button>
+          </div>
+        </section>
+
+        <!-- Sección de formulario de confirmación de reserva -->
+        <section id="nueva-reserva" class="booking-section" aria-labelledby="titulo-reserva">
+          <div class="booking-panel">
+            <h2 id="titulo-reserva" class="section-title">Nueva Reserva</h2>
+            <p class="panel-subtitle">Completa tus datos universitarios para confirmar tu turno de estudio.</p>
+
+            <form id="form-reserva" class="booking-form" novalidate>
+              <div class="form-group">
+                <label for="codigo-estudiante" class="form-label">
+                  Código de estudiante <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="codigo-estudiante"
+                  name="codigoEstudiante"
+                  class="form-control"
+                  placeholder="Ej. U202415890"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-codigo"
+                >
+                <p id="error-codigo" class="error-message" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="correo-institucional" class="form-label">
+                  Correo institucional <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="correo-institucional"
+                  name="correoInstitucional"
+                  class="form-control"
+                  placeholder="Ej. u202415890@universidad.edu.pe"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-correo"
+                >
+                <p id="error-correo" class="error-message" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="cubiculo-seleccionado" class="form-label">
+                  Cubículo seleccionado <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="cubiculo-seleccionado"
+                  name="cubiculoSeleccionado"
+                  class="form-control"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-cubiculo"
+                >
+                  <option value="">-- Selecciona un cubículo disponible --</option>
+                  <option value="A-101">Cubículo A-101 (Piso 1 - Individual)</option>
+                  <option value="A-102" disabled>Cubículo A-102 (Ocupado)</option>
+                  <option value="B-204">Cubículo B-204 (Piso 2 - Grupal 4 personas)</option>
+                  <option value="C-301">Cubículo C-301 (Piso 3 - Grupal 6 personas)</option>
+                </select>
+                <p id="error-cubiculo" class="error-message" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="horario-reserva" class="form-label">
+                  Horario <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="horario-reserva"
+                  name="horarioReserva"
+                  class="form-control"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-horario"
+                >
+                  <option value="">-- Elige un bloque horario --</option>
+                  <option value="09:00 - 11:00">09:00 - 11:00</option>
+                  <option value="11:00 - 13:00">11:00 - 13:00</option>
+                  <option value="15:00 - 17:00">15:00 - 17:00</option>
+                </select>
+                <p id="error-horario" class="error-message" role="alert" aria-live="polite"></p>
+              </div>
+
+              <button type="submit" id="btn-confirmar-reserva" class="btn btn-primary btn-block btn-submit">
+                Confirmar reserva
+              </button>
+            </form>
+
+            <!-- Caja de confirmación de reserva -->
+            <div
+              id="caja-confirmacion"
+              class="confirmation-box"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              hidden
+            >
+              <h3 class="confirmation-title">✓ Reserva confirmada</h3>
+              <p class="confirmation-lead">Tu cubículo ha sido reservado con éxito. Presenta estos datos en el módulo de atención:</p>
+              <dl id="resumen-reserva" class="confirmation-summary"></dl>
+              <button type="button" id="btn-cancelar-reserva" class="btn btn-cancel btn-block">
+                Cancelar reserva
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="ayuda" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">Biblioteca Central Universitaria</p>
+        <ul class="footer-list">
+          <li><strong>Horario de atención:</strong> Lunes a Sábado de 7:00 a 22:00</li>
+          <li><strong>Ubicación:</strong> Pabellón Central - Piso 2</li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <a href="#normas-uso" id="enlace-normas" class="footer-link">Normas de uso</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal accesible para Normas de uso -->
+  <dialog id="modal-normas" class="rules-dialog" aria-labelledby="titulo-normas">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="titulo-normas" class="dialog-title">Normas de uso de cubículos</h2>
+        <button type="button" id="btn-cerrar-normas" class="btn-close-dialog" aria-label="Cerrar normas de uso">
+          ✕
+        </button>
+      </div>
+      <div class="dialog-body">
+        <ol class="rules-list">
+          <li><strong>Puntualidad:</strong> La tolerancia máxima de ingreso es de 15 minutos desde el inicio del bloque horario reservado.</li>
+          <li><strong>Identificación:</strong> Es indispensable presentar tu carné universitario o código de estudiante vigente al ingresar.</li>
+          <li><strong>Cuidado del espacio:</strong> Mantén el tono de voz moderado, deja la pizarra limpia y evita consumir alimentos dentro del cubículo.</li>
+          <li><strong>Liberación responsable:</strong> Si ya no utilizarás el espacio, cancela tu reserva para que otro estudiante pueda aprovecharlo.</li>
+        </ol>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="btn-entendido-normas" class="btn btn-primary">Entendido</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
